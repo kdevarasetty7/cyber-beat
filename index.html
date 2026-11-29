@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER BEAT // 16-Step Drum Machine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="machine">
+    <header>
+      <h1>CYBER BEAT</h1>
+      <div class="controls">
+        <button id="play-btn">▶ PLAY</button>
+        <button id="clear-btn">CLEAR</button>
+        <select id="preset-select">
+          <option value="synthwave">Preset: Synthwave</option>
+          <option value="trap">Preset: Trap</option>
+        </select>
+        <div class="bpm-box">
+          <span>BPM: <strong id="bpm-val">115</strong></span>
+          <input type="range" id="bpm-slider" min="70" max="170" value="115" />
+        </div>
+      </div>
+    </header>
+    <div id="sequencer"></div>
+  </div>
+  <script src="synth.js"></script>
+</body>
+</html>
