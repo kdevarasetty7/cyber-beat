@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+  background: #090b10;
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.machine {
+  background: #131722;
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.25);
+  border-radius: 12px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 920px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #1e293b;
+}
+
+h1 {
+  color: #22d3ee;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+button, select {
+  background: #1e293b;
+  color: #fff;
+  border: 1px solid #334155;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+button#play-btn {
+  background: #10b981;
+  color: #022c22;
+  border: none;
+}
+
+button#play-btn.playing {
+  background: #ef4444;
+  color: #fff;
+}
+
+.bpm-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 90px repeat(16, 1fr);
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.track-label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #cbd5e1;
+}
+
+.pad {
+  aspect-ratio: 1;
+  background: #1e293b;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid #334155;
+  transition: transform 0.08s, background 0.1s;
+}
+
+.pad:nth-child(4n + 2) {
+  border-left: 2px solid #475569;
+}
+
+.pad.active[data-row="0"] { background: #f43f5e; box-shadow: 0 0 10px #f43f5e; }
+.pad.active[data-row="1"] { background: #3b82f6; box-shadow: 0 0 10px #3b82f6; }
+.pad.active[data-row="2"] { background: #eab308; box-shadow: 0 0 10px #eab308; }
+.pad.active[data-row="3"] { background: #a855f7; box-shadow: 0 0 10px #a855f7; }
+
+.pad.current {
+  transform: scale(1.15);
+  border-color: #fff;
+}
+
+@media (max-width: 700px) {
+  .row { grid-template-columns: 60px repeat(16, 1fr); gap: 3px; }
+  .track-label { font-size: 0.7rem; }
+}
